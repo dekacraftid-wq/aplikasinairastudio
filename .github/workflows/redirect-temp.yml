@@ -1,0 +1,20 @@
+name: Temporary redirect rename
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/redirect-temp.yml'
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename redirect to index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f redirect-aplikasi.html index.html
+          git commit -m "Redirect aplikasi subdomain to /aplikasi/ slug"
+          git push
